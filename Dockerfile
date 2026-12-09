@@ -15,6 +15,9 @@ PERSIST=/persist
 mkdir -p "$PERSIST/data" "$PERSIST/uploads"
 
 # Uploaded blog images live on the Fly volume so they survive deploys.
+mkdir -p /var/www/html/uploads
+# Block script execution inside uploads (recreated in case the folder was missing from the upload).
+[ -f /var/www/html/uploads/.htaccess ] || printf 'Options -Indexes\n<FilesMatch "\\.(php[0-9]?|phtml|phar|cgi|pl|shtml)$">\nRequire all denied\n</FilesMatch>\n' > /var/www/html/uploads/.htaccess
 rm -rf /var/www/html/uploads/blogs
 ln -s "$PERSIST/uploads" /var/www/html/uploads/blogs
 
@@ -24,6 +27,7 @@ if [ ! -s "$SQLITE_PATH" ]; then
     echo "ERROR: run: fly secrets set ADMIN_USER=youradmin ADMIN_PASS=your-password-12-chars-or-more" >&2
     exit 1
   fi
+  [ -f /var/www/html/tools/setup-local.php ] || { echo "ERROR: tools/setup-local.php is missing from the deployed project. Upload the full project folder." >&2; exit 1; }
   php /var/www/html/tools/setup-local.php "${ADMIN_USER:-admin}" "$ADMIN_PASS"
 fi
 
