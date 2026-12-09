@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /install.php
+Disallow: /config/
+Disallow: /includes/
+Disallow: /database/

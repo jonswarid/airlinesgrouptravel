@@ -1,0 +1,8 @@
+DirectoryIndex index.php
+Options -Indexes
+RewriteEngine On
+RewriteRule ^sitemap\.xml$ sitemap.php?xml=1 [L,QSA]
+RewriteRule ^blog/([a-z0-9-]+)/?$ blog/post.php?slug=$1 [L,QSA]
+<FilesMatch "^(README\.md|.*\.sql|.*\.log|.*\.sqlite.*)$">
+Require all denied
+</FilesMatch>
